@@ -122,7 +122,7 @@ function TeamBlock({ side }: { side: Side }) {
       )}
     >
       <div className="relative shrink-0">
-        <TeamLogo src={logo} size={44} className="max-md:size-7" />
+        <TeamLogo src={logo} size={64} className="max-md:size-10" />
         <span
           className="absolute -bottom-1 left-0 h-1 w-full rounded-full"
           style={{ background: teamAccent(t.primaryColor, t.secondaryColor) }}

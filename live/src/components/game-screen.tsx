@@ -3,7 +3,7 @@ import { cn } from "@cbb/shared/utils";
 import { useState } from "react";
 import { GameProvider, useGame, useGameModel } from "@/lib/game-model";
 import { type LiveFeed, useLiveFeed, useNow } from "@/lib/live-socket";
-import { BoxScore } from "./box-score";
+import { BoxScore, type BoxSort, DEFAULT_SORT } from "./box-score";
 import { FlowStrip } from "./flow-strip";
 import { Leaders } from "./leaders";
 import { PlayByPlay } from "./play-by-play";
@@ -113,6 +113,7 @@ export function Game({
 
 function BoxTab({ side, onSide }: { side: Side; onSide: (s: Side) => void }) {
   const { s } = useGame();
+  const [sort, setSort] = useState<BoxSort>(DEFAULT_SORT);
   return (
     <div className="grid gap-4 *:min-w-0 2xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_340px]">
       {/* Phones: one team at a time. */}
@@ -133,18 +134,74 @@ function BoxTab({ side, onSide }: { side: Side; onSide: (s: Side) => void }) {
           </button>
         ))}
       </div>
-      <div className="grid gap-4 *:min-w-0 xl:grid-cols-2 2xl:col-span-2">
+      <div className="grid gap-x-4 gap-y-2 *:min-w-0 xl:grid-cols-2 2xl:col-span-2">
+        <SortBar sort={sort} onSort={setSort} />
         <div className={cn(side !== "away" && "max-md:hidden")}>
-          <BoxScore side="away" />
+          <BoxScore side="away" sort={sort} onSort={setSort} />
         </div>
         <div className={cn(side !== "home" && "max-md:hidden")}>
-          <BoxScore side="home" />
+          <BoxScore side="home" sort={sort} onSort={setSort} />
         </div>
       </div>
       <aside className="grid content-start items-start gap-4 *:min-w-0 lg:grid-cols-2 2xl:grid-cols-1">
         <Leaders />
         <RecentPlays />
       </aside>
+    </div>
+  );
+}
+
+const COLUMN_NAMES: Record<string, string> = {
+  name: "name",
+  min: "minutes",
+  pts: "points",
+  avg: "season average",
+  reb: "rebounds",
+  ast: "assists",
+  fg: "field goals",
+  tp: "3-pointers",
+  ft: "free throws",
+  stl: "steals",
+  blk: "blocks",
+  to: "turnovers",
+  pf: "fouls",
+};
+
+/** Row order for both box scores: a base order, or a column when one is picked. */
+function SortBar({ sort, onSort }: { sort: BoxSort; onSort: (s: BoxSort) => void }) {
+  const bases = [
+    { id: "starters", label: "Starters first" },
+    { id: "floor", label: "On floor first" },
+  ] as const;
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-xs xl:col-span-2">
+      <fieldset className="flex rounded-md border p-0.5">
+        <legend className="sr-only">Row order</legend>
+        {bases.map((b) => {
+          const on = !sort.key && sort.base === b.id;
+          return (
+            <button
+              key={b.id}
+              type="button"
+              aria-pressed={on}
+              onClick={() => onSort({ base: b.id, key: null, dir: "desc" })}
+              className={cn(
+                "rounded-sm px-2 py-1",
+                on
+                  ? "bg-surface font-medium text-foreground"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {b.label}
+            </button>
+          );
+        })}
+      </fieldset>
+      <span className="text-muted-foreground">
+        {sort.key
+          ? `Sorted by ${COLUMN_NAMES[sort.key]}, ${sort.key === "name" ? (sort.dir === "asc" ? "A to Z" : "Z to A") : sort.dir === "asc" ? "low to high" : "high to low"}.`
+          : "Pick a column to sort."}
+      </span>
     </div>
   );
 }

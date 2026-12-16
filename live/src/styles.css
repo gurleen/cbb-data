@@ -43,13 +43,32 @@
   animation: changed 1.6s ease-out;
 }
 
+/* A box score row whose line just changed: a light wash over every cell, under the text. */
+@keyframes row-changed {
+  from {
+    box-shadow: inset 0 0 0 999px color-mix(in srgb, var(--primary) 14%, transparent);
+  }
+  to {
+    box-shadow: inset 0 0 0 999px transparent;
+  }
+}
+.row-flash > td {
+  animation: row-changed 1.6s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .row-flash > td,
+  .flash {
+    animation: none;
+  }
+}
+
 .scroll-thin {
   scrollbar-width: thin;
 }
 
 /* Height of the sticky scoreboard; the view tabs stick just under it. */
 :root {
-  --board-h: 92px;
+  --board-h: 104px;
 }
 @media (min-width: 768px) {
   :root {

@@ -24,6 +24,16 @@ export class SeasonDataError extends Error {
   }
 }
 
+/** The public stats site; ids alone redirect to the canonical slugged page. */
+export const SITE = "https://cbb.gurleen.net";
+
+export const siteUrl = (
+  sport: Sport,
+  season: number,
+  kind: "players" | "teams",
+  id: string | number,
+) => `${SITE}/${sport}/${season}/${kind}/${id}`;
+
 async function get<T>(path: string): Promise<T> {
   const res = await fetch(`/api/cbb${path}`);
   if (!res.ok) throw new SeasonDataError(res.status, path);

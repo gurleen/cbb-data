@@ -1,6 +1,7 @@
 import type { PlayerDoc, PlayerGame } from "@cbb/shared/api-types";
 import { fmt1, fmtGameDate, fmtOrdinal, fmtPct } from "@cbb/shared/format";
 import { EMPTY_LINE, type LivePlayer, type Side, type StatLine } from "@cbb/shared/live";
+import { Dialog, DialogContent, DialogTitle } from "@cbb/shared/ui/dialog";
 import {
   Sheet,
   SheetContent,
@@ -10,10 +11,12 @@ import {
 } from "@cbb/shared/ui/sheet";
 import { cn } from "@cbb/shared/utils";
 import { useQuery } from "@tanstack/react-query";
+import { ExternalLink } from "lucide-react";
+import { useState } from "react";
 import { doubleCount, foulTrouble, periodShort } from "@/lib/derive";
 import { displayName, type GameModel, useGame } from "@/lib/game-model";
 import { playText } from "@/lib/plays";
-import { careerQuery, playerQuery, seasonHighs } from "@/lib/season-data";
+import { careerQuery, playerQuery, seasonHighs, siteUrl } from "@/lib/season-data";
 import { teamAccent } from "@/lib/team-color";
 
 export function PlayerCard({
@@ -70,13 +73,9 @@ function Card({ g, side, player }: { g: GameModel; side: Side; player: LivePlaye
         style={{ borderTop: `4px solid ${teamAccent(team.primaryColor, team.secondaryColor)}` }}
       >
         {headshot ? (
-          <img
-            src={headshot}
-            alt=""
-            className="size-20 shrink-0 rounded-md bg-surface object-cover object-top"
-          />
+          <Headshot src={headshot} name={displayName(player)} />
         ) : (
-          <div className="grid size-20 shrink-0 place-items-center rounded-md bg-surface font-mono text-2xl text-muted-foreground">
+          <div className="grid size-28 shrink-0 place-items-center rounded-md bg-surface font-mono text-3xl text-muted-foreground sm:size-32">
             {player.jersey || "–"}
           </div>
         )}
@@ -104,6 +103,17 @@ function Card({ g, side, player }: { g: GameModel; side: Side; player: LivePlaye
               <Pill tone="good">{doubleCount(line) >= 3 ? "Triple-double" : "Double-double"}</Pill>
             ) : null}
           </div>
+          {r2Id !== null ? (
+            <a
+              href={siteUrl(g.sport, g.season, "players", r2Id)}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-2 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground hover:underline"
+            >
+              Full profile on cbb.gurleen.net
+              <ExternalLink className="size-3" aria-hidden />
+            </a>
+          ) : null}
         </div>
       </SheetHeader>
 
@@ -139,7 +149,20 @@ function Card({ g, side, player }: { g: GameModel; side: Side; player: LivePlaye
               <tbody className="font-mono">
                 {career.data.seasons.map((c) => (
                   <tr key={`${c.season}-${c.team_id}`} className="border-t border-border/60">
-                    <td className="py-1 font-sans">{c.label}</td>
+                    <td className="py-1 font-sans">
+                      {r2Id !== null ? (
+                        <a
+                          href={siteUrl(g.sport, c.season, "players", r2Id)}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="hover:underline"
+                        >
+                          {c.label}
+                        </a>
+                      ) : (
+                        c.label
+                      )}
+                    </td>
                     <td className="font-sans">{c.team}</td>
                     <td className="text-right">{c.g}</td>
                     <td className="text-right">{fmt1(c.ppg)}</td>
@@ -153,6 +176,33 @@ function Card({ g, side, player }: { g: GameModel; side: Side; player: LivePlaye
           </section>
         ) : null}
       </div>
+    </>
+  );
+}
+
+/** The player's photo; click for a large view. */
+function Headshot({ src, name }: { src: string; name: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="shrink-0 cursor-zoom-in overflow-hidden rounded-md bg-surface"
+        title="View larger"
+      >
+        <img src={src} alt={name} className="size-28 object-cover object-top sm:size-32" />
+      </button>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="w-auto max-w-[min(92vw,760px)] gap-2 p-2 sm:max-w-[min(92vw,760px)]">
+          <DialogTitle className="px-1 pt-1 pr-8 text-sm">{name}</DialogTitle>
+          <img
+            src={src}
+            alt={name}
+            className="max-h-[80vh] w-full rounded-md bg-surface object-contain"
+          />
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

@@ -3,8 +3,10 @@ import { fmt1, fmtGameDate, fmtOrdinal, fmtPct } from "@cbb/shared/format";
 import type { Side, StatLine } from "@cbb/shared/live";
 import { TeamLogo } from "@cbb/shared/team-logo";
 import { cn } from "@cbb/shared/utils";
+import { ExternalLink } from "lucide-react";
 import type { ReactNode } from "react";
 import { useGame } from "@/lib/game-model";
+import { siteUrl } from "@/lib/season-data";
 import { teamAccent } from "@/lib/team-color";
 
 type Better = "high" | "low";
@@ -148,7 +150,7 @@ export function TeamCompare() {
                 {sides.map((side) => (
                   <th key={side} colSpan={2} className="px-3 py-2 text-center font-medium">
                     <span className="inline-flex items-center gap-1.5 text-sm text-foreground">
-                      <TeamLogo src={s.teams[side].logo ?? season[side]?.team.logo} size={18} />
+                      <TeamLogo src={s.teams[side].logo ?? season[side]?.team.logo} size={26} />
                       {s.teams[side].abbreviation}
                     </span>
                   </th>
@@ -245,11 +247,23 @@ function TeamSeason({ side }: { side: Side }) {
     <section aria-label={`${t.name} season`} className="rounded-lg border">
       <header className="flex items-center gap-2 border-b px-3 py-2">
         <span
-          className="h-4 w-1 rounded-full"
+          className="h-5 w-1 rounded-full"
           style={{ background: teamAccent(t.primaryColor, t.secondaryColor) }}
           aria-hidden
         />
+        <TeamLogo src={t.logo ?? doc?.team.logo} size={30} />
         <h2 className="font-semibold">{t.name}</h2>
+        {t.espnId ? (
+          <a
+            href={siteUrl(g.sport, g.season, "teams", t.espnId)}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground hover:underline"
+          >
+            Team page
+            <ExternalLink className="size-3" aria-hidden />
+          </a>
+        ) : null}
         {doc?.record ? (
           <span className="ml-auto text-sm text-muted-foreground">
             {doc.record.wins}-{doc.record.losses} · Home {doc.record.home.wins}-
