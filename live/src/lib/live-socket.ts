@@ -19,7 +19,7 @@ const PING_MS = 15_000;
 const STALE_MS = 40_000;
 
 /**
- * One WebSocket to the hub. `game` null follows whatever game the graphics server pushed last.
+ * One WebSocket to the hub. `game` null follows whichever game was pushed last.
  * Reconnects with backoff, and re-checks the session when it can't connect (a WebSocket can't read
  * a 401).
  */

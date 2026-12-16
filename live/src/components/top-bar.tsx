@@ -88,7 +88,7 @@ export function TopBar({
   );
 }
 
-function ThemeToggle() {
+export function ThemeToggle() {
   const [light, setLight] = useState(() => document.documentElement.classList.contains("light"));
   const toggle = () => {
     const next = !light;

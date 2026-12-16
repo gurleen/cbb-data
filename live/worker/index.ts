@@ -96,6 +96,26 @@ app.delete("/api/push/games/:id{.+}", async (c) => {
   return removed ? c.json({ ok: true }) : json(404, { error: "No such game" });
 });
 
+/**
+ * Season data from R2, via the cbb-api Worker: /api/cbb/v1/mbb/2027/teams/2182. Open without a session:
+ * cbb-api is public already, and the /demo page needs it.
+ */
+app.get("/api/cbb/*", async (c) => {
+  const path = new URL(c.req.url).pathname.replace(/^\/api\/cbb/, "");
+  if (!/^\/v1\/[\w/-]+$/.test(path)) return json(400, { error: "Bad path" });
+  const res = import.meta.env?.PROD
+    ? await c.env.API.fetch(`https://cbb-api.internal${path}`)
+    : await fetch(`${(c.env as DevEnv).CBB_API_URL || DEV_API}${path}`);
+  return new Response(res.body, {
+    status: res.status,
+    headers: {
+      "Content-Type": res.headers.get("Content-Type") ?? "application/json",
+      // Season data changes daily at most; the browser's query cache handles freshness.
+      "Cache-Control": "private, max-age=300",
+    },
+  });
+});
+
 // -- everything below needs a session -------------------------------------------------------
 
 app.use("/api/*", async (c, next) => {
@@ -114,23 +134,6 @@ app.get("/api/games/:id{.+}", async (c) => {
 });
 
 app.get("/api/ws", (c) => hub(c.env).fetch(c.req.raw));
-
-/** Season data from R2, via the cbb-api Worker: /api/cbb/v1/mbb/2027/teams/2182 */
-app.get("/api/cbb/*", async (c) => {
-  const path = new URL(c.req.url).pathname.replace(/^\/api\/cbb/, "");
-  if (!/^\/v1\/[\w/-]+$/.test(path)) return json(400, { error: "Bad path" });
-  const res = import.meta.env?.PROD
-    ? await c.env.API.fetch(`https://cbb-api.internal${path}`)
-    : await fetch(`${(c.env as DevEnv).CBB_API_URL || DEV_API}${path}`);
-  return new Response(res.body, {
-    status: res.status,
-    headers: {
-      "Content-Type": res.headers.get("Content-Type") ?? "application/json",
-      // Season data changes daily at most; the browser's query cache handles freshness.
-      "Cache-Control": "private, max-age=300",
-    },
-  });
-});
 
 app.all("/api/*", () => json(404, { error: "Not found" }));
 

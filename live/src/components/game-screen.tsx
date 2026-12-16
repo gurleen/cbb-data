@@ -51,11 +51,11 @@ function Waiting({ feed, following }: { feed: LiveFeed; following: boolean }) {
     <main className="mx-auto grid max-w-md place-items-center px-6 py-24 text-center">
       <div className="space-y-2">
         <h1 className="text-xl font-semibold">
-          {feed.status === "open" ? "Waiting for the graphics server" : "Connecting…"}
+          {feed.status === "open" ? "No game right now" : "Connecting…"}
         </h1>
         <p className="text-muted-foreground">
           {following
-            ? "This page follows the game the graphics server is running. It fills in the moment the first update arrives."
+            ? "This page updates on its own once the game starts."
             : "No data for this game yet. Pick another game above, or follow the active one."}
         </p>
       </div>
@@ -63,7 +63,11 @@ function Waiting({ feed, following }: { feed: LiveFeed; following: boolean }) {
   );
 }
 
-function Game({ feed }: { feed: LiveFeed & { snapshot: NonNullable<LiveFeed["snapshot"]> } }) {
+export function Game({
+  feed,
+}: {
+  feed: LiveFeed & { snapshot: NonNullable<LiveFeed["snapshot"]> };
+}) {
   const s = feed.snapshot;
   const running = s.live.clock.running;
   const now = useNow(feed.skew, running, 1000);

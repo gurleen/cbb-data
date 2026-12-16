@@ -48,9 +48,7 @@ export function RecentPlays({ count = 10 }: { count?: number }) {
           })}
         </ol>
       ) : (
-        <p className="px-3 py-3 text-sm text-muted-foreground">
-          No play-by-play yet. It appears when StatCrew is connected.
-        </p>
+        <p className="px-3 py-3 text-sm text-muted-foreground">No plays yet.</p>
       )}
     </section>
   );

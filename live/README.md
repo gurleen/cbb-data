@@ -7,7 +7,8 @@ adds season context from this repo's R2 data: season averages, highs, D-I ranks,
 It is one Cloudflare Worker (`cbb-live`):
 
 * the React page (static assets, Vite),
-* `/api/*` (Hono): password sign-in, the push endpoint, a proxy to `cbb-api` for season data,
+* `/api/*` (Hono): password sign-in, the push endpoint, a proxy to `cbb-api` for season data
+  (open without a session, since cbb-api is public anyway),
 * one Durable Object (`LiveHub`) that stores pushed games and fans each push out to browsers
   over WebSockets.
 
@@ -29,6 +30,21 @@ The push format is in [`docs/live-push.md`](../docs/live-push.md).
 * **Player card** (click any player): tonight's line, tonight vs season with highs and D-I ranks,
   callouts like "ties season high" or "2 rebounds from a double-double", last 5 games, tonight's
   plays, career.
+
+## Demo
+
+`/demo` replays a finished game through the real page, with no sign-in. Nothing links to it. It
+opens 8 minutes into the second half at real speed; the header has play/pause, 1×/4×/16×, a
+scrubber, and jumps to tip, halftime and the last two minutes.
+
+The game is `public/demo-data/game.json`: Drexel's 62-50 win at NJIT on Dec 13, 2026, built from
+ESPN's play-by-play (via sportsdataverse) by `scripts/build_demo.py`. `src/demo/replay.ts` turns
+it into the snapshot the graphics server would have sent at any moment. Its final box score
+matches ESPN's (`src/demo/replay.test.ts`). To swap in another game, pass its ESPN id:
+
+```bash
+cd ../etl && uv run python ../live/scripts/build_demo.py --game 401920873 --out ../live/public/demo-data/game.json
+```
 
 ## Setup
 

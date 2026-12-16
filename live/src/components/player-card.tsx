@@ -111,10 +111,7 @@ function Card({ g, side, player }: { g: GameModel; side: Side; player: LivePlaye
         <Tonight line={line} />
         <Callouts line={line} doc={doc.data} />
         {r2Id === null ? (
-          <p className="text-sm text-muted-foreground">
-            No season data: this player isn't matched to an ESPN roster spot
-            {player.espnId ? "" : " (no ESPN id in the feed)"}.
-          </p>
+          <p className="text-sm text-muted-foreground">No season stats for this player.</p>
         ) : doc.isLoading ? (
           <p className="text-sm text-muted-foreground">Loading season data…</p>
         ) : doc.data ? (

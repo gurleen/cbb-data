@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { GameScreen } from "./components/game-screen";
 import { Login } from "./components/login";
+import { DemoScreen } from "./demo/demo-screen";
 
 async function getSession(): Promise<boolean> {
   const res = await fetch("/api/session");
@@ -8,7 +9,14 @@ async function getSession(): Promise<boolean> {
   return ((await res.json()) as { authenticated: boolean }).authenticated;
 }
 
+/** `/demo` replays a finished game without signing in; nothing links to it. */
+const isDemo = () => location.pathname.replace(/\/+$/, "") === "/demo";
+
 export function App() {
+  return isDemo() ? <DemoScreen /> : <Authed />;
+}
+
+function Authed() {
   const qc = useQueryClient();
   const session = useQuery({ queryKey: ["session"], queryFn: getSession, staleTime: Infinity });
   const recheck = () => qc.invalidateQueries({ queryKey: ["session"] });

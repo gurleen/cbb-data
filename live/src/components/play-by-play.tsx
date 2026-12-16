@@ -96,9 +96,7 @@ export function PlayByPlay() {
         </label>
       </div>
       {s.plays.length === 0 ? (
-        <p className="text-muted-foreground">
-          No play-by-play yet. It appears when StatCrew is connected.
-        </p>
+        <p className="text-muted-foreground">No plays yet.</p>
       ) : (
         <div className="grid gap-4">
           {[...groups.entries()].map(([p, list]) => (

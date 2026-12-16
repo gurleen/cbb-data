@@ -260,11 +260,7 @@ function TeamSeason({ side }: { side: Side }) {
       {ctx.loading ? (
         <p className="px-3 py-3 text-sm text-muted-foreground">Loading season data…</p>
       ) : !doc ? (
-        <p className="px-3 py-3 text-sm text-muted-foreground">
-          {t.espnId
-            ? "No season data for this team."
-            : "No ESPN id in the feed, so no season data."}
-        </p>
+        <p className="px-3 py-3 text-sm text-muted-foreground">No season stats for this team.</p>
       ) : (
         <div className="grid gap-3 p-3 sm:grid-cols-2">
           <div>
