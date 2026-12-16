@@ -1,7 +1,7 @@
+import { Button } from "@cbb/shared/ui/button";
 import type { RowData } from "@tanstack/react-table";
 import { Check, Copy, Download, Flame } from "lucide-react";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { type StatColumn, toDelimited } from "./stat-table";
 
 /** Copy-as-TSV and download-CSV for the current (filtered, sorted) view. */

@@ -1,0 +1,43 @@
+{
+  "name": "@cbb/shared",
+  "private": true,
+  "type": "module",
+  "description": "Types, formatting, design tokens and UI primitives shared by web/ and live/. Source only: apps compile it.",
+  "exports": {
+    "./api-types": "./src/api-types.ts",
+    "./format": "./src/format.ts",
+    "./utils": "./src/utils.ts",
+    "./stat-card": "./src/stat-card.tsx",
+    "./team-logo": "./src/team-logo.tsx",
+    "./ui/*": "./src/ui/*.tsx",
+    "./live": "./src/live/contract.ts",
+    "./theme.css": "./src/theme.css"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "lucide-react": "^1.71.0",
+    "radix-ui": "^1.8.1",
+    "tailwind-merge": "^3.7.0",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}

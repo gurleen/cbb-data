@@ -1,0 +1,58 @@
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-500.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "@fontsource/ibm-plex-mono/latin-600.css";
+@import "tailwindcss";
+@import "../../packages/shared/src/theme.css";
+@source "../../packages/shared/src";
+
+/* Live view: slightly larger base than the stats site, read from a few feet away. */
+@layer base {
+  html {
+    font-size: 14px;
+  }
+}
+
+:root,
+.dark {
+  --warn: #f59e0b;
+  --live: #ef4444;
+}
+.light {
+  --warn: #b45309;
+  --live: #dc2626;
+}
+
+@theme inline {
+  --color-warn: var(--warn);
+  --color-live: var(--live);
+}
+
+/* A value that just changed flashes once. */
+@keyframes changed {
+  from {
+    background-color: color-mix(in srgb, var(--primary) 35%, transparent);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+.flash {
+  animation: changed 1.6s ease-out;
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+}
+
+/* Height of the sticky scoreboard; the view tabs stick just under it. */
+:root {
+  --board-h: 92px;
+}
+@media (min-width: 768px) {
+  :root {
+    --board-h: 120px;
+  }
+}

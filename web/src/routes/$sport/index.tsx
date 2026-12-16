@@ -1,6 +1,6 @@
+import type { Sport } from "@cbb/shared/api-types";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { seasonsQuery } from "@/lib/api";
-import type { Sport } from "@/lib/api-types";
 
 export const Route = createFileRoute("/$sport/")({
   loader: async ({ context, params }) => {

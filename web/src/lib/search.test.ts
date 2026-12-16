@@ -1,5 +1,5 @@
+import type { SearchDoc } from "@cbb/shared/api-types";
 import { describe, expect, it } from "vitest";
-import type { SearchDoc } from "./api-types";
 import { scoreName, search } from "./search";
 
 const doc: SearchDoc = {

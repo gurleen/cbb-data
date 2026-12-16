@@ -1,5 +1,5 @@
+import type { Sport } from "@cbb/shared/api-types";
 import { getRouteApi } from "@tanstack/react-router";
-import type { Sport } from "./api-types";
 
 const seasonRoute = getRouteApi("/$sport/$season");
 

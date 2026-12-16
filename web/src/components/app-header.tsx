@@ -1,8 +1,5 @@
-import { Link, useNavigate } from "@tanstack/react-router";
-import { Menu, Moon, Settings, Sun } from "lucide-react";
-import { useState } from "react";
-import { SearchDialog } from "@/components/search-dialog";
-import { Button } from "@/components/ui/button";
+import { SPORTS, type Sport } from "@cbb/shared/api-types";
+import { Button } from "@cbb/shared/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,19 +7,22 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "@cbb/shared/ui/dropdown-menu";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { SPORTS, type Sport } from "@/lib/api-types";
+} from "@cbb/shared/ui/select";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@cbb/shared/ui/sheet";
+import { cn } from "@cbb/shared/utils";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { Menu, Moon, Settings, Sun } from "lucide-react";
+import { useState } from "react";
+import { SearchDialog } from "@/components/search-dialog";
 import { type Density, type Prefs, setDensity, setTheme, type Theme } from "@/lib/prefs";
 import { SPORT_LABEL, SPORT_NAME, useSeasons, useSportSeason } from "@/lib/season-context";
-import { cn } from "@/lib/utils";
 
 const NAV = [
   { label: "Conferences", to: "/$sport/$season/conferences" },

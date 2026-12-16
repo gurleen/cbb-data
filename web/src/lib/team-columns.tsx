@@ -1,8 +1,8 @@
+import type { Sport, TeamStatsRow } from "@cbb/shared/api-types";
+import { fmt1, fmtInt, fmtPct, fmtRecord, fmtSigned, fmtWinPct } from "@cbb/shared/format";
 import { LimitedBadge } from "@/components/coverage-notice";
 import type { StatColumn } from "@/components/stat-table";
 import { TeamLink } from "@/components/team";
-import type { Sport, TeamStatsRow } from "./api-types";
-import { fmt1, fmtInt, fmtPct, fmtRecord, fmtSigned, fmtWinPct } from "./format";
 
 export const TEAM_GROUPS = [
   { id: "record", label: "Record" },

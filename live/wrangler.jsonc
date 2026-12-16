@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cbb-live",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+  // The SPA's static files are served directly; only /api/* runs the Worker. The shell holds no
+  // data: every data route and the WebSocket check the session cookie.
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // One hub object holds the pushed games and the browsers' WebSockets.
+  "durable_objects": {
+    "bindings": [{ "name": "HUB", "class_name": "LiveHub" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LiveHub"] }],
+  // Season data (R2) comes from the cbb-api Worker over a service binding.
+  "services": [{ "binding": "API", "service": "cbb-api" }],
+  // Login attempts per IP. Remove to disable.
+  "ratelimits": [
+    {
+      "name": "LOGIN_LIMITER",
+      "namespace_id": "1002",
+      "simple": { "limit": 10, "period": 60 }
+    }
+  ]
+  // Secrets (wrangler secret put): LIVE_PASSWORD, LIVE_PUSH_TOKEN. Locally: .dev.vars.
+}

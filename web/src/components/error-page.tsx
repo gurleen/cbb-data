@@ -1,5 +1,5 @@
+import { Button } from "@cbb/shared/ui/button";
 import { type ErrorComponentProps, useRouter } from "@tanstack/react-router";
-import { Button } from "@/components/ui/button";
 
 /** Route error boundary (spec §7.4): message + retry. */
 export function ErrorPage({ error, reset }: ErrorComponentProps) {

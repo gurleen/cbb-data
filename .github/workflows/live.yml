@@ -1,0 +1,40 @@
+name: live
+
+on:
+  push:
+    branches: [main]
+    paths: ["live/**", "packages/shared/**", "package-lock.json", ".github/workflows/live.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: live-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+# LIVE_PASSWORD and LIVE_PUSH_TOKEN are Worker secrets, set once with `wrangler secret put`
+# (see live/README.md); deploys keep them.
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: live
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+        working-directory: .
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - name: Deploy
+        run: npm run deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

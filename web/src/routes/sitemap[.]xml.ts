@@ -1,14 +1,15 @@
 // sitemap.xml (spec §9): season + list pages for every season; team and conference
 // pages for the last 3 seasons; player pages for the current season.
-import { createFileRoute } from "@tanstack/react-router";
-import { apiGet } from "@/lib/api";
+
 import {
   type ConferencesDoc,
   type SearchDoc,
   type SeasonsDoc,
   SPORTS,
   type TeamsDoc,
-} from "@/lib/api-types";
+} from "@cbb/shared/api-types";
+import { createFileRoute } from "@tanstack/react-router";
+import { apiGet } from "@/lib/api";
 
 const RECENT = 3;
 

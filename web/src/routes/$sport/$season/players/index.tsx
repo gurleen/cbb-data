@@ -1,3 +1,4 @@
+import type { Sport } from "@cbb/shared/api-types";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, stripSearchParams, useNavigate } from "@tanstack/react-router";
 import { useMemo } from "react";
@@ -9,7 +10,6 @@ import { Pager } from "@/components/pager";
 import { StatTable, sortLike } from "@/components/stat-table";
 import { ExportButtons, ShadeToggle } from "@/components/table-tools";
 import { playersQuery } from "@/lib/api";
-import type { Sport } from "@/lib/api-types";
 import {
   CLASS_SHORT,
   DEFAULT_PLAYER_GROUPS,

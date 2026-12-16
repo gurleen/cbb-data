@@ -3,7 +3,7 @@ name: worker
 on:
   push:
     branches: [main]
-    paths: ["worker/**", ".github/workflows/worker.yml"]
+    paths: ["worker/**", "package-lock.json", ".github/workflows/worker.yml"]
   workflow_dispatch:
 
 concurrency:
@@ -25,8 +25,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: worker/package-lock.json
+          cache-dependency-path: package-lock.json
       - run: npm ci
+        working-directory: .
       - run: npm run typecheck
       - run: npm test
       - name: Deploy

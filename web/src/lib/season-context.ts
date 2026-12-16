@@ -1,8 +1,9 @@
 // Sport/season resolution shared by the shell and routes.
+
+import { type SeasonEntry, SPORTS, type Sport } from "@cbb/shared/api-types";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "@tanstack/react-router";
 import { seasonsQuery } from "./api";
-import { type SeasonEntry, SPORTS, type Sport } from "./api-types";
 
 export const DEFAULT_SPORT: Sport = "mbb";
 

@@ -1,8 +1,5 @@
-import { useQuery } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
-import { Search, Shield, UserRound } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
-import { Button } from "@/components/ui/button";
+import type { Sport } from "@cbb/shared/api-types";
+import { Button } from "@cbb/shared/ui/button";
 import {
   CommandDialog,
   CommandEmpty,
@@ -10,9 +7,12 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "@/components/ui/command";
+} from "@cbb/shared/ui/command";
+import { useQuery } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
+import { Search, Shield, UserRound } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { entityKey, searchQuery } from "@/lib/api";
-import type { Sport } from "@/lib/api-types";
 import { search } from "@/lib/search";
 
 /** ⌘K / "/" search over teams and players for the current sport + season. */

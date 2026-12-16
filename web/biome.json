@@ -4,7 +4,6 @@
     "includes": [
       "src/**",
       "!src/routeTree.gen.ts",
-      "!src/components/ui",
       "*.ts",
       "!worker-configuration.d.ts",
       "*.json",

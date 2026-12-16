@@ -1,0 +1,5 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": ["../../web/biome.json"],
+  "files": { "includes": ["src/**", "!src/ui", "*.json"] }
+}

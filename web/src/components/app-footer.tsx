@@ -1,5 +1,5 @@
+import { fmtDate } from "@cbb/shared/format";
 import { Link } from "@tanstack/react-router";
-import { fmtDate } from "@/lib/format";
 import { findSeason, useSeasons, useSportSeason } from "@/lib/season-context";
 
 export function AppFooter() {

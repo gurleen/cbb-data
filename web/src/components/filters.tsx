@@ -1,6 +1,4 @@
-import { Check, ChevronDown, Columns3 } from "lucide-react";
-import type { ReactNode } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@cbb/shared/ui/button";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -9,8 +7,10 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { cn } from "@/lib/utils";
+} from "@cbb/shared/ui/dropdown-menu";
+import { cn } from "@cbb/shared/utils";
+import { Check, ChevronDown, Columns3 } from "lucide-react";
+import type { ReactNode } from "react";
 
 /** Toggle visible column groups. */
 export function ColumnGroupMenu({

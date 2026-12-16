@@ -1,6 +1,6 @@
+import { fmt1 } from "@cbb/shared/format";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { fmt1 } from "@/lib/format";
 import { type StatColumn, StatTable } from "./stat-table";
 
 type Row = { id: number; name: string; ortg: number | null; drtg: number | null };

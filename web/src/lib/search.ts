@@ -1,5 +1,5 @@
 // Client-side search over the per-season index (spec §7.2).
-import type { SearchDoc } from "./api-types";
+import type { SearchDoc } from "@cbb/shared/api-types";
 
 export interface SearchHit {
   kind: "team" | "player";

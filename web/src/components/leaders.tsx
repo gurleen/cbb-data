@@ -1,7 +1,7 @@
+import type { Sport } from "@cbb/shared/api-types";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { entityKey } from "@/lib/api";
-import type { Sport } from "@/lib/api-types";
 import { TeamLogo } from "./team";
 
 export interface LeaderItem {

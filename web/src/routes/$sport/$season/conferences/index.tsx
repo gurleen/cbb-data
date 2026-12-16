@@ -1,3 +1,5 @@
+import type { ConferenceRow, Sport } from "@cbb/shared/api-types";
+import { fmt1, fmtInt, fmtRecord, fmtSigned, fmtWinPct } from "@cbb/shared/format";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, stripSearchParams, useNavigate } from "@tanstack/react-router";
 import { useMemo } from "react";
@@ -8,8 +10,6 @@ import { type StatColumn, StatTable, sortLike } from "@/components/stat-table";
 import { ExportButtons } from "@/components/table-tools";
 import { TeamLink } from "@/components/team";
 import { conferencesQuery } from "@/lib/api";
-import type { ConferenceRow, Sport } from "@/lib/api-types";
-import { fmt1, fmtInt, fmtRecord, fmtSigned, fmtWinPct } from "@/lib/format";
 import { SPORT_LABEL } from "@/lib/season-context";
 import { parseSortParam, sortParam } from "@/lib/sort-param";
 import { useSeasonRoute } from "@/lib/use-season";

@@ -1,6 +1,6 @@
+import type { Sport } from "@cbb/shared/api-types";
 import { createFileRoute, notFound, Outlet } from "@tanstack/react-router";
 import { seasonsQuery } from "@/lib/api";
-import type { Sport } from "@/lib/api-types";
 
 // Cache policy mirrors the API (spec §8): past seasons are frozen, the current one
 // refreshes daily.

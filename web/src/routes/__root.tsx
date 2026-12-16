@@ -1,3 +1,5 @@
+import { SPORTS } from "@cbb/shared/api-types";
+import { TooltipProvider } from "@cbb/shared/ui/tooltip";
 import type { QueryClient } from "@tanstack/react-query";
 import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import type { ReactNode } from "react";
@@ -5,9 +7,7 @@ import { AppFooter } from "@/components/app-footer";
 import { AppHeader } from "@/components/app-header";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { NotFound } from "@/components/not-found";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { seasonsQuery } from "@/lib/api";
-import { SPORTS } from "@/lib/api-types";
 import { getPrefs } from "@/lib/prefs";
 import appCss from "../styles.css?url";
 

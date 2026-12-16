@@ -1,5 +1,5 @@
+import { fmtPct } from "@cbb/shared/format";
 import { Info } from "lucide-react";
-import { fmtPct } from "@/lib/format";
 
 /** Spec §7.3: shown when box scores cover < 95% of games. */
 export function CoverageNotice({ coverage }: { coverage: number | null | undefined }) {

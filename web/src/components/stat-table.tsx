@@ -2,6 +2,9 @@
 // Sticky header + sticky first (entity) column; sort state is controlled by the caller
 // (pages keep it in the URL); nulls always sort last; numeric columns sort descending
 // first unless `lowerIsBetter`.
+
+import { DASH } from "@cbb/shared/format";
+import { cn } from "@cbb/shared/utils";
 import {
   type ColumnDef,
   columnVisibilityFeature,
@@ -18,8 +21,6 @@ import {
 } from "@tanstack/react-table";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { type ReactNode, useMemo } from "react";
-import { DASH } from "@/lib/format";
-import { cn } from "@/lib/utils";
 
 const features = tableFeatures({
   rowSortingFeature,

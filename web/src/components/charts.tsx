@@ -1,6 +1,8 @@
 // Charts (spec §6.3, phase 6). Colors: validated diverging pair --chart-good/--chart-bad
 // (blue/red) and a recessive --chart-context gray for "the rest of the field".
 
+import type { TeamGame, TeamStatsRow } from "@cbb/shared/api-types";
+import { fmt1, fmtGameDate, fmtSigned } from "@cbb/shared/format";
 import { useEffect, useState } from "react";
 import {
   Bar,
@@ -18,8 +20,6 @@ import {
   YAxis,
   ZAxis,
 } from "recharts";
-import type { TeamGame, TeamStatsRow } from "@/lib/api-types";
-import { fmt1, fmtGameDate, fmtSigned } from "@/lib/format";
 
 const AXIS = { stroke: "var(--border)", tick: { fill: "var(--muted-foreground)", fontSize: 11 } };
 const GRID = { stroke: "var(--border)", strokeDasharray: "2 4", opacity: 0.6 };

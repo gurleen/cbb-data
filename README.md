@@ -11,9 +11,11 @@ turned into:
 ```
 etl/      Python (uv): extract -> DuckDB transforms -> validate -> R2 / lake / MotherDuck
 worker/   Cloudflare Worker (TypeScript, Hono): read-only API over the R2 objects
-web/      Frontend: TanStack Start (React, SSR on Cloudflare Workers); scaffold only
-docs/     schemas.md (upstream columns), metrics.md (formulas), format-benchmark.md
-.github/  etl.yml (daily + backfill), worker.yml + web.yml (deploy), ci.yml (lint + test)
+web/      Frontend: TanStack Start (React, SSR on Cloudflare Workers)
+live/     Internal live game view for broadcasters, fed by the DTV graphics server (live/README.md)
+packages/shared/  Types, formatting, design tokens and UI primitives used by web/ and live/
+docs/     schemas.md (upstream columns), metrics.md (formulas), format-benchmark.md, live-push.md
+.github/  etl.yml (daily + backfill), worker.yml + web.yml + live.yml (deploy), ci.yml (lint + test)
 ```
 
 ## How it works
@@ -84,15 +86,19 @@ cd etl
 uv sync
 ```
 
+The JavaScript side (`worker/`, `web/`, `live/`, `packages/shared/`) is one set of npm
+workspaces with a single lockfile, so install once from the repo root:
+
 ```bash
-cd ../worker
+cd ..
 ```
 
 ```bash
 npm ci
 ```
 
-(`worker/.npmrc` sets `legacy-peer-deps`; npm 10 can't otherwise resolve vitest's optional peers.)
+(The root `.npmrc` sets `legacy-peer-deps`; npm 10 can't otherwise resolve vitest's optional peers.)
+`npm run lint`, `npm run typecheck` and `npm test` at the root run every workspace.
 
 ### Secrets
 
@@ -102,7 +108,8 @@ npm ci
 | `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | ETL | R2 API token with Object Read & Write on the bucket |
 | `R2_READ_ACCESS_KEY_ID`, `R2_READ_SECRET_ACCESS_KEY` | ETL -> MotherDuck secret | optional **read-only** token for the lake views (falls back to the write keys, with a warning) |
 | `MOTHERDUCK_TOKEN` | ETL | |
-| `CLOUDFLARE_API_TOKEN` | worker.yml, web.yml | token needs Workers Scripts:Edit |
+| `CLOUDFLARE_API_TOKEN` | worker.yml, web.yml, live.yml | token needs Workers Scripts:Edit |
+| `LIVE_PASSWORD`, `LIVE_PUSH_TOKEN` | the `cbb-live` Worker | Worker secrets (`wrangler secret put`), not Actions secrets. See `live/README.md` |
 
 Add them as GitHub Actions secrets. For local runs, copy `.env.example` to `etl/.env` and
 load it with `set -a; source .env; set +a`. The Worker itself needs no secrets in v1; the
@@ -197,10 +204,6 @@ first build.
 
 ```bash
 cd web
-```
-
-```bash
-npm ci
 ```
 
 ```bash

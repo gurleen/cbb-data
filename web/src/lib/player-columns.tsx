@@ -1,9 +1,9 @@
+import type { PlayerRow, Sport } from "@cbb/shared/api-types";
+import { fmt1, fmtInt, fmtPct } from "@cbb/shared/format";
 import { Link } from "@tanstack/react-router";
 import type { StatColumn } from "@/components/stat-table";
 import { TeamLogo } from "@/components/team";
 import { entityKey } from "./api";
-import type { PlayerRow, Sport } from "./api-types";
-import { fmt1, fmtInt, fmtPct } from "./format";
 
 export const PLAYER_GROUPS = [
   { id: "pergame", label: "Per game" },

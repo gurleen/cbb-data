@@ -1,3 +1,6 @@
+import type { Sport, TeamDocFull } from "@cbb/shared/api-types";
+import { fmt1, fmtPct, fmtRecord, fmtSigned, fmtWinPct } from "@cbb/shared/format";
+import { RatingCard, Section } from "@cbb/shared/stat-card";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import type { SortingState } from "@tanstack/react-table";
@@ -5,12 +8,9 @@ import { useMemo, useState } from "react";
 import { MarginChart } from "@/components/charts";
 import { CoverageNotice } from "@/components/coverage-notice";
 import { rosterColumns, teamGameColumns } from "@/components/game-columns";
-import { RatingCard, Section } from "@/components/stat-card";
 import { StatTable } from "@/components/stat-table";
 import { TeamLogo } from "@/components/team";
 import { ApiError, entityKey, parseEntityKey, teamGamesQuery, teamQuery } from "@/lib/api";
-import type { Sport, TeamDocFull } from "@/lib/api-types";
-import { fmt1, fmtPct, fmtRecord, fmtSigned, fmtWinPct } from "@/lib/format";
 import { SPORT_LABEL } from "@/lib/season-context";
 import { useSeasonRoute } from "@/lib/use-season";
 

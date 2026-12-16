@@ -1,3 +1,4 @@
+import type { Sport } from "@cbb/shared/api-types";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, stripSearchParams, useNavigate } from "@tanstack/react-router";
 import { useMemo } from "react";
@@ -8,7 +9,6 @@ import { PageHeader } from "@/components/page";
 import { StatTable, sortLike } from "@/components/stat-table";
 import { ExportButtons, ShadeToggle } from "@/components/table-tools";
 import { teamStatsQuery } from "@/lib/api";
-import type { Sport } from "@/lib/api-types";
 import { SPORT_LABEL } from "@/lib/season-context";
 import { parseSortParam, sortParam } from "@/lib/sort-param";
 import { DEFAULT_TEAM_GROUPS, hiddenColumns, TEAM_GROUPS, teamColumns } from "@/lib/team-columns";

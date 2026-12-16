@@ -1,0 +1,8 @@
+# Copy to .dev.vars for `npm run dev`. In production: wrangler secret put <NAME>.
+# The password broadcasters type to open the app.
+LIVE_PASSWORD=change-me
+# The bearer token the graphics server sends with POST /api/push.
+LIVE_PUSH_TOKEN=change-me-too
+# Optional: where season data comes from in dev (default: the deployed cbb-api). Point it at
+# `npm run dev` in worker/ (http://localhost:8787) to use a local bucket.
+# CBB_API_URL=http://localhost:8787

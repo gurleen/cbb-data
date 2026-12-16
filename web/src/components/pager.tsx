@@ -1,5 +1,5 @@
+import { Button } from "@cbb/shared/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 export function Pager({
   page,

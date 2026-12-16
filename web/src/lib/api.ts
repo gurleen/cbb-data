@@ -1,5 +1,3 @@
-import { queryOptions } from "@tanstack/react-query";
-import { createIsomorphicFn } from "@tanstack/react-start";
 import type {
   CareerDoc,
   ConferenceDoc,
@@ -15,7 +13,9 @@ import type {
   TeamGamesDoc,
   TeamStatsDoc,
   TeamsDoc,
-} from "./api-types";
+} from "@cbb/shared/api-types";
+import { queryOptions } from "@tanstack/react-query";
+import { createIsomorphicFn } from "@tanstack/react-start";
 
 /** Public API origin (browser requests, and SSR in dev). */
 export const API_URL =
